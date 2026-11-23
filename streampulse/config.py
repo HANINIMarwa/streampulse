@@ -30,6 +30,17 @@ def s3_prefix() -> str:
     return _env("S3_PREFIX", "raw").strip("/")
 
 
+def s3_endpoint_url() -> str | None:
+    """S3-compatible endpoint (local data lake). None = real AWS S3."""
+    return os.getenv("S3_ENDPOINT_URL") or None
+
+
+def s3_client():
+    import boto3
+
+    return boto3.client("s3", endpoint_url=s3_endpoint_url())
+
+
 def data_dir() -> Path:
     return Path(_env("STREAMPULSE_DATA_DIR", "data"))
 

@@ -4,8 +4,9 @@
 Five stages, run every hour:
 
 1. **extract** — new/changed rows from PostgreSQL → local Parquet (one mapped task per table)
-2. **stage_to_s3** — Parquet → S3 data lake (`raw/<table>/load_date=.../`)
-3. **load_to_snowflake** — `COPY INTO` Snowflake RAW tables, then advance the table's watermark
+2. **stage_to_s3** — Parquet → S3-compatible data lake (`raw/<table>/load_date=.../`)
+3. **load_to_snowflake** — lake → Snowflake internal stage (`PUT`) → `COPY INTO` RAW tables,
+   then advance the table's watermark
 4. **dbt_run** — build staging → intermediate → marts models
 5. **dbt_test** — data-quality tests on the models
 
@@ -73,9 +74,14 @@ def streampulse_elt():
 
     @task
     def load_to_snowflake(batch: dict) -> dict:
-        from streampulse.load import copy_into_raw
+        from pathlib import Path
 
-        rows = copy_into_raw(batch["table"], batch["keys"])
+        from streampulse.config import data_dir
+        from streampulse.load import copy_into_raw
+        from streampulse.stage import run_tag_from
+
+        work_dir = Path(data_dir()) / "load" / run_tag_from(get_current_context()["run_id"]) / batch["table"]
+        rows = copy_into_raw(batch["table"], batch["keys"], work_dir)
         # Only now is it safe to move the watermark forward
         Variable.set(watermark_key(batch["table"]), batch["window_end"])
         return {"table": batch["table"], "rows_loaded": rows}

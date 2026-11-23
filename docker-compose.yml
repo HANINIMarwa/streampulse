@@ -14,6 +14,10 @@ x-airflow-common: &airflow-common
     # Inside the Docker network the source DB is reached by service name
     SOURCE_PG_HOST: source-postgres
     SOURCE_PG_PORT: "5432"
+    # S3 API of the local data lake (SeaweedFS). Leave S3_ENDPOINT_URL empty to use real AWS S3.
+    S3_ENDPOINT_URL: http://datalake:8333
+    AWS_ACCESS_KEY_ID: ${LAKE_ACCESS_KEY}
+    AWS_SECRET_ACCESS_KEY: ${LAKE_SECRET_KEY}
   volumes:
     - ./dags:/opt/airflow/dags
     - ./streampulse:/opt/airflow/streampulse
@@ -27,8 +31,28 @@ x-airflow-common: &airflow-common
       condition: service_healthy
     source-postgres:
       condition: service_healthy
+    datalake:
+      condition: service_started
 
 services:
+  # Stage 2 target — S3-compatible data lake (SeaweedFS). S3 API on :8333
+  datalake:
+    image: chrislusf/seaweedfs:4.55
+    environment:
+      LAKE_ACCESS_KEY: ${LAKE_ACCESS_KEY}
+      LAKE_SECRET_KEY: ${LAKE_SECRET_KEY}
+    entrypoint: /bin/sh
+    command:
+      - -c
+      - |
+        printf '{"identities":[{"name":"streampulse","credentials":[{"accessKey":"%s","secretKey":"%s"}],"actions":["Admin","Read","Write","List","Tagging"]}]}' \
+          "$$LAKE_ACCESS_KEY" "$$LAKE_SECRET_KEY" > /tmp/s3.json &&
+        exec weed server -dir=/data -s3 -s3.port=8333 -s3.config=/tmp/s3.json
+    ports:
+      - "8333:8333"
+    volumes:
+      - datalake-data:/data
+
   # Stage 0 — the "production" application database we extract from
   source-postgres:
     image: postgres:16
@@ -92,6 +116,7 @@ services:
         condition: service_completed_successfully
 
 volumes:
+  datalake-data:
   source-pg-data:
   airflow-db-data:
   airflow-data:

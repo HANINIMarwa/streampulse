@@ -4,7 +4,7 @@ import pandas as pd
 import pyarrow as pa
 
 from streampulse.extract import build_extract_query, to_arrow
-from streampulse.load import build_copy_sql, build_create_table_sql
+from streampulse.load import build_copy_sql, build_create_table_sql, build_put_sql
 from streampulse.schema import TABLE_NAMES, column_names
 from streampulse.stage import run_tag_from, s3_key
 
@@ -23,6 +23,14 @@ def test_copy_sql_covers_every_column_and_lineage():
             assert f"$1:{col}::" in sql
         assert "METADATA$FILENAME" in sql
         assert "_loaded_at" in build_create_table_sql(table)
+
+
+def test_put_keeps_the_lake_layout_in_the_stage():
+    sql = build_put_sql("/opt/airflow/data/load/x/users/r1_part_0000.parquet",
+                        "users/load_date=2026-11-01/r1_part_0000.parquet")
+    assert sql.startswith("PUT 'file:///opt/airflow/data/load/x/users/r1_part_0000.parquet'")
+    assert "'@RAW.LANDING_STAGE/users/load_date=2026-11-01/'" in sql
+    assert "AUTO_COMPRESS = FALSE" in sql
 
 
 def test_to_arrow_normalises_types():
