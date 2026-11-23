@@ -1,0 +1,8 @@
+pandas
+pyarrow
+numpy
+boto3
+psycopg2-binary
+snowflake-connector-python
+cryptography
+faker

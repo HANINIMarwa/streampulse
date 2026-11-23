@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: stg_users
+    description: Current state of each user (latest extracted version).
+    columns:
+      - name: user_id
+        data_tests: [unique, not_null]
+      - name: current_plan
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['free', 'basic', 'standard', 'premium']
+
+  - name: stg_content
+    description: Content catalogue (movies, episodes, documentaries, kids).
+    columns:
+      - name: content_id
+        data_tests: [unique, not_null]
+      - name: content_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['movie', 'episode', 'documentary', 'kids']
+
+  - name: stg_subscriptions
+    description: Paid subscriptions, latest status per subscription.
+    columns:
+      - name: subscription_id
+        data_tests: [unique, not_null]
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['active', 'cancelled']
+
+  - name: stg_watch_events
+    description: Player events (play, pause, resume, stop, complete), deduplicated.
+    columns:
+      - name: event_id
+        data_tests: [unique, not_null]
+      - name: session_id
+        data_tests: [not_null]
+      - name: event_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['play', 'pause', 'resume', 'stop', 'complete']
+      - name: device
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['smart_tv', 'mobile', 'web', 'tablet', 'console']

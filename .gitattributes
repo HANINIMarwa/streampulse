@@ -1,0 +1,4 @@
+# Keep LF line endings so scripts work inside the Linux containers
+* text=auto eol=lf
+*.pbix binary
+*.png binary

@@ -1,0 +1,17 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Append-only copies of the source PostgreSQL tables, loaded by Airflow from S3.
+    database: "{{ env_var('SNOWFLAKE_DATABASE', 'STREAMPULSE') }}"
+    schema: RAW
+    config:
+      loaded_at_field: _loaded_at
+      freshness:
+        warn_after: {count: 2, period: hour}
+        error_after: {count: 6, period: hour}
+    tables:
+      - name: users
+      - name: content
+      - name: subscriptions
+      - name: watch_events

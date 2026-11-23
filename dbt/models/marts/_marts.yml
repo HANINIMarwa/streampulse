@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: fct_watch_sessions
+    description: One row per viewing session. Incremental (merge on session_id).
+    columns:
+      - name: session_id
+        data_tests: [unique, not_null]
+      - name: user_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_users')
+                field: user_id
+      - name: content_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_content')
+                field: content_id
+      - name: completion_ratio
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 1
+
+  - name: dim_users
+    description: One row per user, with lifetime activity. No direct PII.
+    columns:
+      - name: user_id
+        data_tests: [unique, not_null]
+
+  - name: dim_content
+    columns:
+      - name: content_id
+        data_tests: [unique, not_null]
+
+  - name: fct_daily_kpis
+    description: Daily platform KPIs (engagement, quality of experience, revenue).
+    columns:
+      - name: kpi_date
+        data_tests: [unique, not_null]
+      - name: completion_rate
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 1
+
+  - name: fct_monthly_churn
+    columns:
+      - name: month_start
+        data_tests: [unique, not_null]
+
+  - name: fct_content_performance
+    columns:
+      - name: content_id
+        data_tests: [unique, not_null]

@@ -1,0 +1,16 @@
+[project]
+name = "streampulse"
+version = "1.0.0"
+description = "Modern data stack ELT pipeline: PostgreSQL -> S3 -> Snowflake -> dbt -> Power BI, orchestrated by Airflow"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
