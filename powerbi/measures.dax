@@ -31,7 +31,7 @@ DIVIDE (
 Avg Buffering Sec = AVERAGE ( FCT_WATCH_SESSIONS[TOTAL_BUFFERING_MS] ) / 1000
 
 // ---- Revenue ----
-MRR =
+MRR (latest) =
 CALCULATE ( MAX ( FCT_DAILY_KPIS[MRR] ), LASTDATE ( FCT_DAILY_KPIS[KPI_DATE] ) )
 
 Paid Subscribers =

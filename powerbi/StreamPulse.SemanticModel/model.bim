@@ -1,0 +1,702 @@
+{
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "tables": [
+      {
+        "name": "FCT_DAILY_KPIS",
+        "columns": [
+          {
+            "name": "KPI_DATE",
+            "dataType": "dateTime",
+            "sourceColumn": "KPI_DATE",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "DAILY_ACTIVE_USERS",
+            "dataType": "int64",
+            "sourceColumn": "DAILY_ACTIVE_USERS",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "MONTHLY_ACTIVE_USERS_30D",
+            "dataType": "int64",
+            "sourceColumn": "MONTHLY_ACTIVE_USERS_30D",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "DAU_MAU_RATIO",
+            "dataType": "double",
+            "sourceColumn": "DAU_MAU_RATIO",
+            "summarizeBy": "none",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "SESSIONS",
+            "dataType": "int64",
+            "sourceColumn": "SESSIONS",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "WATCH_HOURS",
+            "dataType": "double",
+            "sourceColumn": "WATCH_HOURS",
+            "summarizeBy": "none",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "AVG_SESSION_MINUTES",
+            "dataType": "double",
+            "sourceColumn": "AVG_SESSION_MINUTES",
+            "summarizeBy": "none",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "COMPLETION_RATE",
+            "dataType": "double",
+            "sourceColumn": "COMPLETION_RATE",
+            "summarizeBy": "none",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "REBUFFERING_RATE",
+            "dataType": "double",
+            "sourceColumn": "REBUFFERING_RATE",
+            "summarizeBy": "none",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "AVG_BUFFERING_SEC",
+            "dataType": "double",
+            "sourceColumn": "AVG_BUFFERING_SEC",
+            "summarizeBy": "none",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "NEW_SIGNUPS",
+            "dataType": "int64",
+            "sourceColumn": "NEW_SIGNUPS",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "ACTIVE_PAID_SUBSCRIBERS",
+            "dataType": "int64",
+            "sourceColumn": "ACTIVE_PAID_SUBSCRIBERS",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "MRR",
+            "dataType": "double",
+            "sourceColumn": "MRR",
+            "summarizeBy": "none",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "CANCELLATIONS",
+            "dataType": "int64",
+            "sourceColumn": "CANCELLATIONS",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FCT_DAILY_KPIS",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Snowflake.Databases(SnowflakeServer, SnowflakeWarehouse, [Role = \"STREAMPULSE_ROLE\"]),",
+                "    Db = Source{[Name = \"STREAMPULSE\", Kind = \"Database\"]}[Data],",
+                "    Marts = Db{[Name = \"MARTS\", Kind = \"Schema\"]}[Data],",
+                "    Tbl = Marts{[Name = \"FCT_DAILY_KPIS\", Kind = \"Table\"]}[Data],",
+                "    Selected = Table.SelectColumns(Tbl, {\"KPI_DATE\", \"DAILY_ACTIVE_USERS\", \"MONTHLY_ACTIVE_USERS_30D\", \"DAU_MAU_RATIO\", \"SESSIONS\", \"WATCH_HOURS\", \"AVG_SESSION_MINUTES\", \"COMPLETION_RATE\", \"REBUFFERING_RATE\", \"AVG_BUFFERING_SEC\", \"NEW_SIGNUPS\", \"ACTIVE_PAID_SUBSCRIBERS\", \"MRR\", \"CANCELLATIONS\"}),",
+                "    Typed = Table.TransformColumnTypes(Selected, {{\"KPI_DATE\", type date}, {\"DAILY_ACTIVE_USERS\", Int64.Type}, {\"MONTHLY_ACTIVE_USERS_30D\", Int64.Type}, {\"DAU_MAU_RATIO\", type number}, {\"SESSIONS\", Int64.Type}, {\"WATCH_HOURS\", type number}, {\"AVG_SESSION_MINUTES\", type number}, {\"COMPLETION_RATE\", type number}, {\"REBUFFERING_RATE\", type number}, {\"AVG_BUFFERING_SEC\", type number}, {\"NEW_SIGNUPS\", Int64.Type}, {\"ACTIVE_PAID_SUBSCRIBERS\", Int64.Type}, {\"MRR\", type number}, {\"CANCELLATIONS\", Int64.Type}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "DAU (avg)",
+            "expression": "AVERAGE ( FCT_DAILY_KPIS[DAILY_ACTIVE_USERS] )",
+            "formatString": "#,0"
+          },
+          {
+            "name": "MAU (30d)",
+            "expression": "CALCULATE ( MAX ( FCT_DAILY_KPIS[MONTHLY_ACTIVE_USERS_30D] ), LASTDATE ( FCT_DAILY_KPIS[KPI_DATE] ) )",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Stickiness (DAU/MAU)",
+            "expression": "DIVIDE ( [DAU (avg)], [MAU (30d)] )",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Daily Active Users",
+            "expression": "SUM ( FCT_DAILY_KPIS[DAILY_ACTIVE_USERS] )",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Monthly Active Users (30d)",
+            "expression": "SUM ( FCT_DAILY_KPIS[MONTHLY_ACTIVE_USERS_30D] )",
+            "formatString": "#,0"
+          },
+          {
+            "name": "MRR (latest)",
+            "expression": "CALCULATE ( MAX ( FCT_DAILY_KPIS[MRR] ), LASTDATE ( FCT_DAILY_KPIS[KPI_DATE] ) )",
+            "formatString": "\\$#,0"
+          },
+          {
+            "name": "MRR (daily)",
+            "expression": "SUM ( FCT_DAILY_KPIS[MRR] )",
+            "formatString": "\\$#,0"
+          },
+          {
+            "name": "Paid Subscribers",
+            "expression": "CALCULATE ( MAX ( FCT_DAILY_KPIS[ACTIVE_PAID_SUBSCRIBERS] ), LASTDATE ( FCT_DAILY_KPIS[KPI_DATE] ) )",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Paid Subscribers (daily)",
+            "expression": "SUM ( FCT_DAILY_KPIS[ACTIVE_PAID_SUBSCRIBERS] )",
+            "formatString": "#,0"
+          },
+          {
+            "name": "New Signups",
+            "expression": "SUM ( FCT_DAILY_KPIS[NEW_SIGNUPS] )",
+            "formatString": "#,0"
+          }
+        ]
+      },
+      {
+        "name": "FCT_WATCH_SESSIONS",
+        "columns": [
+          {
+            "name": "USER_ID",
+            "dataType": "int64",
+            "sourceColumn": "USER_ID",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "CONTENT_ID",
+            "dataType": "int64",
+            "sourceColumn": "CONTENT_ID",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "DEVICE",
+            "dataType": "string",
+            "sourceColumn": "DEVICE",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "COUNTRY_CODE",
+            "dataType": "string",
+            "sourceColumn": "COUNTRY_CODE",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SESSION_STARTED_AT",
+            "dataType": "dateTime",
+            "sourceColumn": "SESSION_STARTED_AT",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd hh:nn"
+          },
+          {
+            "name": "SESSION_DATE",
+            "dataType": "dateTime",
+            "sourceColumn": "SESSION_DATE",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "WATCH_MINUTES",
+            "dataType": "double",
+            "sourceColumn": "WATCH_MINUTES",
+            "summarizeBy": "none",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "COMPLETION_RATIO",
+            "dataType": "double",
+            "sourceColumn": "COMPLETION_RATIO",
+            "summarizeBy": "none",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "IS_COMPLETED",
+            "dataType": "boolean",
+            "sourceColumn": "IS_COMPLETED",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "TOTAL_BUFFERING_MS",
+            "dataType": "int64",
+            "sourceColumn": "TOTAL_BUFFERING_MS",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "AVG_BITRATE_KBPS",
+            "dataType": "double",
+            "sourceColumn": "AVG_BITRATE_KBPS",
+            "summarizeBy": "none",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "START_HOUR",
+            "dataType": "int64",
+            "sourceColumn": "START_HOUR",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "WEEKDAY_NUM",
+            "dataType": "int64",
+            "sourceColumn": "WEEKDAY_NUM",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "WEEKDAY",
+            "dataType": "string",
+            "sourceColumn": "WEEKDAY",
+            "summarizeBy": "none",
+            "sortByColumn": "WEEKDAY_NUM"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FCT_WATCH_SESSIONS",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Snowflake.Databases(SnowflakeServer, SnowflakeWarehouse, [Role = \"STREAMPULSE_ROLE\"]),",
+                "    Db = Source{[Name = \"STREAMPULSE\", Kind = \"Database\"]}[Data],",
+                "    Marts = Db{[Name = \"MARTS\", Kind = \"Schema\"]}[Data],",
+                "    Tbl = Marts{[Name = \"FCT_WATCH_SESSIONS\", Kind = \"Table\"]}[Data],",
+                "    Selected = Table.SelectColumns(Tbl, {\"USER_ID\", \"CONTENT_ID\", \"DEVICE\", \"COUNTRY_CODE\", \"SESSION_STARTED_AT\", \"SESSION_DATE\", \"WATCH_MINUTES\", \"COMPLETION_RATIO\", \"IS_COMPLETED\", \"TOTAL_BUFFERING_MS\", \"AVG_BITRATE_KBPS\"}),",
+                "    Typed = Table.TransformColumnTypes(Selected, {{\"USER_ID\", Int64.Type}, {\"CONTENT_ID\", Int64.Type}, {\"DEVICE\", type text}, {\"COUNTRY_CODE\", type text}, {\"SESSION_STARTED_AT\", type datetime}, {\"SESSION_DATE\", type date}, {\"WATCH_MINUTES\", type number}, {\"COMPLETION_RATIO\", type number}, {\"IS_COMPLETED\", type logical}, {\"TOTAL_BUFFERING_MS\", Int64.Type}, {\"AVG_BITRATE_KBPS\", type number}}),",
+                "    Add0 = Table.AddColumn(Typed, \"START_HOUR\", each Time.Hour([SESSION_STARTED_AT]), Int64.Type),",
+                "    Add1 = Table.AddColumn(Add0, \"WEEKDAY_NUM\", each Date.DayOfWeek([SESSION_STARTED_AT], Day.Monday) + 1, Int64.Type),",
+                "    Add2 = Table.AddColumn(Add1, \"WEEKDAY\", each Date.ToText(Date.From([SESSION_STARTED_AT]), [Format = \"ddd\", Culture = \"en-US\"]), type text)",
+                "in",
+                "    Add2"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Sessions",
+            "expression": "COUNTROWS ( FCT_WATCH_SESSIONS )",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Watch Hours",
+            "expression": "SUM ( FCT_WATCH_SESSIONS[WATCH_MINUTES] ) / 60",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Avg Session Minutes",
+            "expression": "AVERAGE ( FCT_WATCH_SESSIONS[WATCH_MINUTES] )",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "Completion Rate",
+            "expression": "DIVIDE ( CALCULATE ( COUNTROWS ( FCT_WATCH_SESSIONS ), FCT_WATCH_SESSIONS[IS_COMPLETED] = TRUE () ), [Sessions] )",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Unique Viewers",
+            "expression": "DISTINCTCOUNT ( FCT_WATCH_SESSIONS[USER_ID] )",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Rebuffering Rate",
+            "expression": "DIVIDE ( CALCULATE ( COUNTROWS ( FCT_WATCH_SESSIONS ), FCT_WATCH_SESSIONS[TOTAL_BUFFERING_MS] > 2000 ), [Sessions] )",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Avg Buffering Sec",
+            "expression": "AVERAGE ( FCT_WATCH_SESSIONS[TOTAL_BUFFERING_MS] ) / 1000",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Avg Bitrate (kbps)",
+            "expression": "AVERAGE ( FCT_WATCH_SESSIONS[AVG_BITRATE_KBPS] )",
+            "formatString": "#,0"
+          }
+        ]
+      },
+      {
+        "name": "DIM_USERS",
+        "columns": [
+          {
+            "name": "USER_ID",
+            "dataType": "int64",
+            "sourceColumn": "USER_ID",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "COUNTRY_CODE",
+            "dataType": "string",
+            "sourceColumn": "COUNTRY_CODE",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "CURRENT_PLAN",
+            "dataType": "string",
+            "sourceColumn": "CURRENT_PLAN",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "IS_PAYING",
+            "dataType": "boolean",
+            "sourceColumn": "IS_PAYING",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SIGNUP_DATE",
+            "dataType": "dateTime",
+            "sourceColumn": "SIGNUP_DATE",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "SIGNUP_COHORT_MONTH",
+            "dataType": "dateTime",
+            "sourceColumn": "SIGNUP_COHORT_MONTH",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "AGE_BAND",
+            "dataType": "string",
+            "sourceColumn": "AGE_BAND",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "LIFETIME_SESSIONS",
+            "dataType": "int64",
+            "sourceColumn": "LIFETIME_SESSIONS",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "LIFETIME_WATCH_HOURS",
+            "dataType": "double",
+            "sourceColumn": "LIFETIME_WATCH_HOURS",
+            "summarizeBy": "none",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "IS_ACTIVE_30D",
+            "dataType": "boolean",
+            "sourceColumn": "IS_ACTIVE_30D",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DIM_USERS",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Snowflake.Databases(SnowflakeServer, SnowflakeWarehouse, [Role = \"STREAMPULSE_ROLE\"]),",
+                "    Db = Source{[Name = \"STREAMPULSE\", Kind = \"Database\"]}[Data],",
+                "    Marts = Db{[Name = \"MARTS\", Kind = \"Schema\"]}[Data],",
+                "    Tbl = Marts{[Name = \"DIM_USERS\", Kind = \"Table\"]}[Data],",
+                "    Selected = Table.SelectColumns(Tbl, {\"USER_ID\", \"COUNTRY_CODE\", \"CURRENT_PLAN\", \"IS_PAYING\", \"SIGNUP_DATE\", \"SIGNUP_COHORT_MONTH\", \"AGE_BAND\", \"LIFETIME_SESSIONS\", \"LIFETIME_WATCH_HOURS\", \"IS_ACTIVE_30D\"}),",
+                "    Typed = Table.TransformColumnTypes(Selected, {{\"USER_ID\", Int64.Type}, {\"COUNTRY_CODE\", type text}, {\"CURRENT_PLAN\", type text}, {\"IS_PAYING\", type logical}, {\"SIGNUP_DATE\", type date}, {\"SIGNUP_COHORT_MONTH\", type date}, {\"AGE_BAND\", type text}, {\"LIFETIME_SESSIONS\", Int64.Type}, {\"LIFETIME_WATCH_HOURS\", type number}, {\"IS_ACTIVE_30D\", type logical}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Paying Users",
+            "expression": "CALCULATE ( COUNTROWS ( DIM_USERS ), DIM_USERS[IS_PAYING] = TRUE () )",
+            "formatString": "#,0"
+          }
+        ]
+      },
+      {
+        "name": "DIM_CONTENT",
+        "columns": [
+          {
+            "name": "CONTENT_ID",
+            "dataType": "int64",
+            "sourceColumn": "CONTENT_ID",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "TITLE",
+            "dataType": "string",
+            "sourceColumn": "TITLE",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "CONTENT_TYPE",
+            "dataType": "string",
+            "sourceColumn": "CONTENT_TYPE",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "GENRE",
+            "dataType": "string",
+            "sourceColumn": "GENRE",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "RELEASE_YEAR",
+            "dataType": "int64",
+            "sourceColumn": "RELEASE_YEAR",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "DURATION_MIN",
+            "dataType": "int64",
+            "sourceColumn": "DURATION_MIN",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "LANGUAGE",
+            "dataType": "string",
+            "sourceColumn": "LANGUAGE",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "IS_ORIGINAL",
+            "dataType": "boolean",
+            "sourceColumn": "IS_ORIGINAL",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DIM_CONTENT",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Snowflake.Databases(SnowflakeServer, SnowflakeWarehouse, [Role = \"STREAMPULSE_ROLE\"]),",
+                "    Db = Source{[Name = \"STREAMPULSE\", Kind = \"Database\"]}[Data],",
+                "    Marts = Db{[Name = \"MARTS\", Kind = \"Schema\"]}[Data],",
+                "    Tbl = Marts{[Name = \"DIM_CONTENT\", Kind = \"Table\"]}[Data],",
+                "    Selected = Table.SelectColumns(Tbl, {\"CONTENT_ID\", \"TITLE\", \"CONTENT_TYPE\", \"GENRE\", \"RELEASE_YEAR\", \"DURATION_MIN\", \"LANGUAGE\", \"IS_ORIGINAL\"}),",
+                "    Typed = Table.TransformColumnTypes(Selected, {{\"CONTENT_ID\", Int64.Type}, {\"TITLE\", type text}, {\"CONTENT_TYPE\", type text}, {\"GENRE\", type text}, {\"RELEASE_YEAR\", Int64.Type}, {\"DURATION_MIN\", Int64.Type}, {\"LANGUAGE\", type text}, {\"IS_ORIGINAL\", type logical}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": []
+      },
+      {
+        "name": "FCT_MONTHLY_CHURN",
+        "columns": [
+          {
+            "name": "MONTH_START",
+            "dataType": "dateTime",
+            "sourceColumn": "MONTH_START",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm"
+          },
+          {
+            "name": "SUBSCRIBERS_AT_START",
+            "dataType": "int64",
+            "sourceColumn": "SUBSCRIBERS_AT_START",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "CANCELLATIONS",
+            "dataType": "int64",
+            "sourceColumn": "CANCELLATIONS",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "NEW_SUBSCRIPTIONS",
+            "dataType": "int64",
+            "sourceColumn": "NEW_SUBSCRIPTIONS",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "CHURN_RATE",
+            "dataType": "double",
+            "sourceColumn": "CHURN_RATE",
+            "summarizeBy": "none",
+            "formatString": "#,0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FCT_MONTHLY_CHURN",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Snowflake.Databases(SnowflakeServer, SnowflakeWarehouse, [Role = \"STREAMPULSE_ROLE\"]),",
+                "    Db = Source{[Name = \"STREAMPULSE\", Kind = \"Database\"]}[Data],",
+                "    Marts = Db{[Name = \"MARTS\", Kind = \"Schema\"]}[Data],",
+                "    Tbl = Marts{[Name = \"FCT_MONTHLY_CHURN\", Kind = \"Table\"]}[Data],",
+                "    Selected = Table.SelectColumns(Tbl, {\"MONTH_START\", \"SUBSCRIBERS_AT_START\", \"CANCELLATIONS\", \"NEW_SUBSCRIPTIONS\", \"CHURN_RATE\"}),",
+                "    Typed = Table.TransformColumnTypes(Selected, {{\"MONTH_START\", type date}, {\"SUBSCRIBERS_AT_START\", Int64.Type}, {\"CANCELLATIONS\", Int64.Type}, {\"NEW_SUBSCRIPTIONS\", Int64.Type}, {\"CHURN_RATE\", type number}})",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Churn Rate (avg monthly)",
+            "expression": "AVERAGE ( FCT_MONTHLY_CHURN[CHURN_RATE] )",
+            "formatString": "0.00%"
+          }
+        ]
+      },
+      {
+        "name": "Date",
+        "dataCategory": "Time",
+        "columns": [
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "[Date]",
+            "isNameInferred": true,
+            "type": "calculatedTableColumn",
+            "isKey": true,
+            "formatString": "yyyy-mm-dd",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Month",
+            "dataType": "string",
+            "sourceColumn": "[Month]",
+            "isNameInferred": true,
+            "type": "calculatedTableColumn",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Weekday",
+            "dataType": "string",
+            "sourceColumn": "[Weekday]",
+            "isNameInferred": true,
+            "type": "calculatedTableColumn",
+            "sortByColumn": "Weekday Num",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Weekday Num",
+            "dataType": "int64",
+            "sourceColumn": "[Weekday Num]",
+            "isNameInferred": true,
+            "type": "calculatedTableColumn",
+            "formatString": "0",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Date",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "ADDCOLUMNS (\n    CALENDAR (\n        DATE ( YEAR ( MIN ( FCT_DAILY_KPIS[KPI_DATE] ) ), MONTH ( MIN ( FCT_DAILY_KPIS[KPI_DATE] ) ), 1 ),\n        EOMONTH ( MAX ( FCT_DAILY_KPIS[KPI_DATE] ), 0 )\n    ),\n    \"Month\", FORMAT ( [Date], \"yyyy-mm\" ),\n    \"Weekday\", FORMAT ( [Date], \"ddd\" ),\n    \"Weekday Num\", WEEKDAY ( [Date], 2 )\n)"
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "80a7bac1-2a3b-5477-9cee-0d86c8dc5fb8",
+        "fromTable": "FCT_WATCH_SESSIONS",
+        "fromColumn": "USER_ID",
+        "toTable": "DIM_USERS",
+        "toColumn": "USER_ID"
+      },
+      {
+        "name": "f338fb19-5b6a-57aa-af74-72e0cc04dbf0",
+        "fromTable": "FCT_WATCH_SESSIONS",
+        "fromColumn": "CONTENT_ID",
+        "toTable": "DIM_CONTENT",
+        "toColumn": "CONTENT_ID"
+      },
+      {
+        "name": "5d367551-b663-5f77-bc06-7bfcc13ea22b",
+        "fromTable": "FCT_WATCH_SESSIONS",
+        "fromColumn": "SESSION_DATE",
+        "toTable": "Date",
+        "toColumn": "Date"
+      },
+      {
+        "name": "0872ba25-2deb-57bb-8084-d5dd09a748e0",
+        "fromTable": "FCT_DAILY_KPIS",
+        "fromColumn": "KPI_DATE",
+        "toTable": "Date",
+        "toColumn": "Date"
+      },
+      {
+        "name": "33071131-8c71-5a21-b098-2288d11847ff",
+        "fromTable": "FCT_MONTHLY_CHURN",
+        "fromColumn": "MONTH_START",
+        "toTable": "Date",
+        "toColumn": "Date"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "SnowflakeServer",
+        "kind": "m",
+        "expression": "\"your_account.snowflakecomputing.com\" meta [IsParameterQuery = true, Type = \"Text\", IsParameterQueryRequired = true]"
+      },
+      {
+        "name": "SnowflakeWarehouse",
+        "kind": "m",
+        "expression": "\"STREAMPULSE_WH\" meta [IsParameterQuery = true, Type = \"Text\", IsParameterQueryRequired = true]"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}

@@ -1,0 +1,547 @@
+{
+  "id": 0,
+  "resourcePackages": [
+    {
+      "resourcePackage": {
+        "name": "SharedResources",
+        "type": 2,
+        "disabled": false,
+        "items": [
+          {
+            "type": 202,
+            "path": "BaseThemes/CY25SU11.json",
+            "name": "CY25SU11"
+          }
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": 0,
+      "name": "ReportSection0",
+      "displayName": "Overview",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "ordinal": 0,
+      "filters": "[]",
+      "config": "{}",
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 10,
+          "z": 0,
+          "width": 700,
+          "height": 50,
+          "config": "{\"name\": \"e2ecbab702f741119a43\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 10, \"z\": 0, \"width\": 700, \"height\": 50}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"StreamPulse | Overview\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"20pt\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 70,
+          "z": 1000,
+          "width": 155,
+          "height": 100,
+          "config": "{\"name\": \"b9e73eb099a24b39bd2c\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 70, \"z\": 1000, \"width\": 155, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"FCT_DAILY_KPIS.DAU (avg)\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"FCT_DAILY_KPIS\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"DAU (avg)\"}, \"Name\": \"FCT_DAILY_KPIS.DAU (avg)\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 182,
+          "y": 70,
+          "z": 2000,
+          "width": 155,
+          "height": 100,
+          "config": "{\"name\": \"52a1b010edd84905a68d\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 182, \"y\": 70, \"z\": 2000, \"width\": 155, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"FCT_DAILY_KPIS.MAU (30d)\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"FCT_DAILY_KPIS\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"MAU (30d)\"}, \"Name\": \"FCT_DAILY_KPIS.MAU (30d)\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 344,
+          "y": 70,
+          "z": 3000,
+          "width": 155,
+          "height": 100,
+          "config": "{\"name\": \"32d6e750d4634e10b676\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 344, \"y\": 70, \"z\": 3000, \"width\": 155, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"FCT_DAILY_KPIS.Stickiness (DAU/MAU)\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"FCT_DAILY_KPIS\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Stickiness (DAU/MAU)\"}, \"Name\": \"FCT_DAILY_KPIS.Stickiness (DAU/MAU)\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 506,
+          "y": 70,
+          "z": 4000,
+          "width": 155,
+          "height": 100,
+          "config": "{\"name\": \"4d95dfab7ba74dd5bfa1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 506, \"y\": 70, \"z\": 4000, \"width\": 155, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"FCT_WATCH_SESSIONS.Watch Hours\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"FCT_WATCH_SESSIONS\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Watch Hours\"}, \"Name\": \"FCT_WATCH_SESSIONS.Watch Hours\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 668,
+          "y": 70,
+          "z": 5000,
+          "width": 155,
+          "height": 100,
+          "config": "{\"name\": \"160f86af93864408a96b\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 668, \"y\": 70, \"z\": 5000, \"width\": 155, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"FCT_DAILY_KPIS.MRR (latest)\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"FCT_DAILY_KPIS\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"MRR (latest)\"}, \"Name\": \"FCT_DAILY_KPIS.MRR (latest)\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 830,
+          "y": 70,
+          "z": 6000,
+          "width": 155,
+          "height": 100,
+          "config": "{\"name\": \"5c4635491a014221bdff\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 830, \"y\": 70, \"z\": 6000, \"width\": 155, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"FCT_DAILY_KPIS.Paid Subscribers\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"FCT_DAILY_KPIS\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Paid Subscribers\"}, \"Name\": \"FCT_DAILY_KPIS.Paid Subscribers\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 190,
+          "z": 7000,
+          "width": 965,
+          "height": 260,
+          "config": "{\"name\": \"3dc86f0a1cbe49488837\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 190, \"z\": 7000, \"width\": 965, \"height\": 260}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Date.Date\", \"active\": true}], \"Y\": [{\"queryRef\": \"FCT_DAILY_KPIS.Daily Active Users\", \"active\": true}, {\"queryRef\": \"FCT_DAILY_KPIS.Monthly Active Users (30d)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Date\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"FCT_DAILY_KPIS\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Date\"}, \"Name\": \"Date.Date\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Daily Active Users\"}, \"Name\": \"FCT_DAILY_KPIS.Daily Active Users\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Monthly Active Users (30d)\"}, \"Name\": \"FCT_DAILY_KPIS.Monthly Active Users (30d)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Daily and monthly active users'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 460,
+          "z": 8000,
+          "width": 965,
+          "height": 250,
+          "config": "{\"name\": \"1dc7c07137484c9796ac\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 460, \"z\": 8000, \"width\": 965, \"height\": 250}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Date.Date\", \"active\": true}], \"Y\": [{\"queryRef\": \"FCT_WATCH_SESSIONS.Watch Hours\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Date\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"FCT_WATCH_SESSIONS\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Date\"}, \"Name\": \"Date.Date\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Watch Hours\"}, \"Name\": \"FCT_WATCH_SESSIONS.Watch Hours\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Watch hours per day'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1000,
+          "y": 10,
+          "z": 9000,
+          "width": 270,
+          "height": 70,
+          "config": "{\"name\": \"73b906665e314189b3e4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1000, \"y\": 10, \"z\": 9000, \"width\": 270, \"height\": 70}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"Date.Date\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Date\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Date\"}, \"Name\": \"Date.Date\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Between'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Date range'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "name": "ReportSection1",
+      "displayName": "Engagement",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "ordinal": 1,
+      "filters": "[]",
+      "config": "{}",
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 10,
+          "z": 0,
+          "width": 700,
+          "height": 50,
+          "config": "{\"name\": \"f6308ec26d974f88bb55\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 10, \"z\": 0, \"width\": 700, \"height\": 50}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Engagement\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"20pt\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 70,
+          "z": 1000,
+          "width": 230,
+          "height": 100,
+          "config": "{\"name\": \"e90fbcd218724e3abc9d\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 70, \"z\": 1000, \"width\": 230, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"FCT_WATCH_SESSIONS.Sessions\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"FCT_WATCH_SESSIONS\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Sessions\"}, \"Name\": \"FCT_WATCH_SESSIONS.Sessions\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 260,
+          "y": 70,
+          "z": 2000,
+          "width": 230,
+          "height": 100,
+          "config": "{\"name\": \"afa90641946447bba078\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 260, \"y\": 70, \"z\": 2000, \"width\": 230, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"FCT_WATCH_SESSIONS.Unique Viewers\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"FCT_WATCH_SESSIONS\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Unique Viewers\"}, \"Name\": \"FCT_WATCH_SESSIONS.Unique Viewers\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 500,
+          "y": 70,
+          "z": 3000,
+          "width": 230,
+          "height": 100,
+          "config": "{\"name\": \"34b3e54b85c041598b68\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 500, \"y\": 70, \"z\": 3000, \"width\": 230, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"FCT_WATCH_SESSIONS.Avg Session Minutes\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"FCT_WATCH_SESSIONS\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Avg Session Minutes\"}, \"Name\": \"FCT_WATCH_SESSIONS.Avg Session Minutes\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 740,
+          "y": 70,
+          "z": 4000,
+          "width": 245,
+          "height": 100,
+          "config": "{\"name\": \"c64d99f111d84224a3ab\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 740, \"y\": 70, \"z\": 4000, \"width\": 245, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"FCT_WATCH_SESSIONS.Completion Rate\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"FCT_WATCH_SESSIONS\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Completion Rate\"}, \"Name\": \"FCT_WATCH_SESSIONS.Completion Rate\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 190,
+          "z": 5000,
+          "width": 400,
+          "height": 520,
+          "config": "{\"name\": \"5aeed6d6db0b48b08366\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 190, \"z\": 5000, \"width\": 400, \"height\": 520}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"FCT_WATCH_SESSIONS.DEVICE\", \"active\": true}], \"Y\": [{\"queryRef\": \"FCT_WATCH_SESSIONS.Sessions\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"FCT_WATCH_SESSIONS\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"DEVICE\"}, \"Name\": \"FCT_WATCH_SESSIONS.DEVICE\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Sessions\"}, \"Name\": \"FCT_WATCH_SESSIONS.Sessions\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Sessions by device'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 430,
+          "y": 190,
+          "z": 6000,
+          "width": 555,
+          "height": 520,
+          "config": "{\"name\": \"4b3a464f777f4950a7d4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 430, \"y\": 190, \"z\": 6000, \"width\": 555, \"height\": 520}}], \"singleVisual\": {\"visualType\": \"pivotTable\", \"projections\": {\"Rows\": [{\"queryRef\": \"FCT_WATCH_SESSIONS.WEEKDAY\", \"active\": true}], \"Columns\": [{\"queryRef\": \"FCT_WATCH_SESSIONS.START_HOUR\", \"active\": true}], \"Values\": [{\"queryRef\": \"FCT_WATCH_SESSIONS.Sessions\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"FCT_WATCH_SESSIONS\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"WEEKDAY\"}, \"Name\": \"FCT_WATCH_SESSIONS.WEEKDAY\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"START_HOUR\"}, \"Name\": \"FCT_WATCH_SESSIONS.START_HOUR\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Sessions\"}, \"Name\": \"FCT_WATCH_SESSIONS.Sessions\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Sessions by weekday and hour of day'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1000,
+          "y": 10,
+          "z": 7000,
+          "width": 270,
+          "height": 70,
+          "config": "{\"name\": \"c213c3137d18486a9e70\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1000, \"y\": 10, \"z\": 7000, \"width\": 270, \"height\": 70}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"Date.Date\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Date\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Date\"}, \"Name\": \"Date.Date\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Between'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Date range'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1000,
+          "y": 90,
+          "z": 8000,
+          "width": 270,
+          "height": 60,
+          "config": "{\"name\": \"1b8dfe0ca93f4606a8ed\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1000, \"y\": 90, \"z\": 8000, \"width\": 270, \"height\": 60}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"DIM_USERS.COUNTRY_CODE\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"DIM_USERS\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"COUNTRY_CODE\"}, \"Name\": \"DIM_USERS.COUNTRY_CODE\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Country'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1000,
+          "y": 160,
+          "z": 9000,
+          "width": 270,
+          "height": 60,
+          "config": "{\"name\": \"1a5f07a02ab345bea1fb\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1000, \"y\": 160, \"z\": 9000, \"width\": 270, \"height\": 60}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"FCT_WATCH_SESSIONS.DEVICE\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"FCT_WATCH_SESSIONS\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"DEVICE\"}, \"Name\": \"FCT_WATCH_SESSIONS.DEVICE\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Device'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1000,
+          "y": 230,
+          "z": 10000,
+          "width": 270,
+          "height": 60,
+          "config": "{\"name\": \"2300a585a98e4083a2b0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1000, \"y\": 230, \"z\": 10000, \"width\": 270, \"height\": 60}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"DIM_USERS.CURRENT_PLAN\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"DIM_USERS\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"CURRENT_PLAN\"}, \"Name\": \"DIM_USERS.CURRENT_PLAN\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Plan'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "ReportSection2",
+      "displayName": "Content",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "ordinal": 2,
+      "filters": "[]",
+      "config": "{}",
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 10,
+          "z": 0,
+          "width": 700,
+          "height": 50,
+          "config": "{\"name\": \"28b850125870461c8e9d\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 10, \"z\": 0, \"width\": 700, \"height\": 50}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Content\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"20pt\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 70,
+          "z": 1000,
+          "width": 560,
+          "height": 640,
+          "config": "{\"name\": \"88d6737142464bdab901\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 70, \"z\": 1000, \"width\": 560, \"height\": 640}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"DIM_CONTENT.TITLE\", \"active\": true}, {\"queryRef\": \"DIM_CONTENT.GENRE\"}, {\"queryRef\": \"FCT_WATCH_SESSIONS.Watch Hours\"}, {\"queryRef\": \"FCT_WATCH_SESSIONS.Unique Viewers\"}, {\"queryRef\": \"FCT_WATCH_SESSIONS.Completion Rate\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"DIM_CONTENT\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"FCT_WATCH_SESSIONS\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"TITLE\"}, \"Name\": \"DIM_CONTENT.TITLE\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"GENRE\"}, \"Name\": \"DIM_CONTENT.GENRE\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Watch Hours\"}, \"Name\": \"FCT_WATCH_SESSIONS.Watch Hours\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Unique Viewers\"}, \"Name\": \"FCT_WATCH_SESSIONS.Unique Viewers\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Completion Rate\"}, \"Name\": \"FCT_WATCH_SESSIONS.Completion Rate\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Watch Hours\"}}}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Titles by watch hours'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 590,
+          "y": 70,
+          "z": 2000,
+          "width": 395,
+          "height": 300,
+          "config": "{\"name\": \"5c94284ded354545962e\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 590, \"y\": 70, \"z\": 2000, \"width\": 395, \"height\": 300}}], \"singleVisual\": {\"visualType\": \"donutChart\", \"projections\": {\"Category\": [{\"queryRef\": \"DIM_CONTENT.GENRE\", \"active\": true}], \"Y\": [{\"queryRef\": \"FCT_WATCH_SESSIONS.Watch Hours\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"DIM_CONTENT\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"FCT_WATCH_SESSIONS\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"GENRE\"}, \"Name\": \"DIM_CONTENT.GENRE\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Watch Hours\"}, \"Name\": \"FCT_WATCH_SESSIONS.Watch Hours\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Watch hours by genre'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 590,
+          "y": 380,
+          "z": 3000,
+          "width": 395,
+          "height": 330,
+          "config": "{\"name\": \"a4cfa4e2c2f549e98ddc\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 590, \"y\": 380, \"z\": 3000, \"width\": 395, \"height\": 330}}], \"singleVisual\": {\"visualType\": \"scatterChart\", \"projections\": {\"Category\": [{\"queryRef\": \"DIM_CONTENT.TITLE\", \"active\": true}], \"X\": [{\"queryRef\": \"FCT_WATCH_SESSIONS.Unique Viewers\", \"active\": true}], \"Y\": [{\"queryRef\": \"FCT_WATCH_SESSIONS.Completion Rate\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"DIM_CONTENT\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"FCT_WATCH_SESSIONS\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"TITLE\"}, \"Name\": \"DIM_CONTENT.TITLE\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Unique Viewers\"}, \"Name\": \"FCT_WATCH_SESSIONS.Unique Viewers\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Completion Rate\"}, \"Name\": \"FCT_WATCH_SESSIONS.Completion Rate\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Reach vs completion (one dot per title)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1000,
+          "y": 10,
+          "z": 4000,
+          "width": 270,
+          "height": 70,
+          "config": "{\"name\": \"f58501d9df8a404f80eb\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1000, \"y\": 10, \"z\": 4000, \"width\": 270, \"height\": 70}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"Date.Date\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Date\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Date\"}, \"Name\": \"Date.Date\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Between'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Date range'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1000,
+          "y": 90,
+          "z": 5000,
+          "width": 270,
+          "height": 60,
+          "config": "{\"name\": \"3f60ae5af0924cf19dec\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1000, \"y\": 90, \"z\": 5000, \"width\": 270, \"height\": 60}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"DIM_USERS.COUNTRY_CODE\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"DIM_USERS\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"COUNTRY_CODE\"}, \"Name\": \"DIM_USERS.COUNTRY_CODE\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Country'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1000,
+          "y": 160,
+          "z": 6000,
+          "width": 270,
+          "height": 60,
+          "config": "{\"name\": \"da3b0f1a1e674c2b8f67\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1000, \"y\": 160, \"z\": 6000, \"width\": 270, \"height\": 60}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"FCT_WATCH_SESSIONS.DEVICE\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"FCT_WATCH_SESSIONS\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"DEVICE\"}, \"Name\": \"FCT_WATCH_SESSIONS.DEVICE\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Device'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1000,
+          "y": 230,
+          "z": 7000,
+          "width": 270,
+          "height": 60,
+          "config": "{\"name\": \"6a5081ea65ff411ab50b\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1000, \"y\": 230, \"z\": 7000, \"width\": 270, \"height\": 60}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"DIM_USERS.CURRENT_PLAN\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"DIM_USERS\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"CURRENT_PLAN\"}, \"Name\": \"DIM_USERS.CURRENT_PLAN\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Plan'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "ReportSection3",
+      "displayName": "Revenue & churn",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "ordinal": 3,
+      "filters": "[]",
+      "config": "{}",
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 10,
+          "z": 0,
+          "width": 700,
+          "height": 50,
+          "config": "{\"name\": \"13c8d72d7620410da85e\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 10, \"z\": 0, \"width\": 700, \"height\": 50}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Revenue & churn\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"20pt\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 70,
+          "z": 1000,
+          "width": 230,
+          "height": 100,
+          "config": "{\"name\": \"59f7004cacd7405da35a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 70, \"z\": 1000, \"width\": 230, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"FCT_DAILY_KPIS.MRR (latest)\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"FCT_DAILY_KPIS\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"MRR (latest)\"}, \"Name\": \"FCT_DAILY_KPIS.MRR (latest)\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 260,
+          "y": 70,
+          "z": 2000,
+          "width": 230,
+          "height": 100,
+          "config": "{\"name\": \"9c9d10a5ff4a4d6e96a4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 260, \"y\": 70, \"z\": 2000, \"width\": 230, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"FCT_DAILY_KPIS.Paid Subscribers\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"FCT_DAILY_KPIS\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Paid Subscribers\"}, \"Name\": \"FCT_DAILY_KPIS.Paid Subscribers\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 500,
+          "y": 70,
+          "z": 3000,
+          "width": 230,
+          "height": 100,
+          "config": "{\"name\": \"70ddeaae8c6c4ea68a46\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 500, \"y\": 70, \"z\": 3000, \"width\": 230, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"FCT_MONTHLY_CHURN.Churn Rate (avg monthly)\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"FCT_MONTHLY_CHURN\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Churn Rate (avg monthly)\"}, \"Name\": \"FCT_MONTHLY_CHURN.Churn Rate (avg monthly)\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 740,
+          "y": 70,
+          "z": 4000,
+          "width": 245,
+          "height": 100,
+          "config": "{\"name\": \"3fdce58616004b0ebd8d\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 740, \"y\": 70, \"z\": 4000, \"width\": 245, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"FCT_DAILY_KPIS.New Signups\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"FCT_DAILY_KPIS\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"New Signups\"}, \"Name\": \"FCT_DAILY_KPIS.New Signups\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 190,
+          "z": 5000,
+          "width": 480,
+          "height": 260,
+          "config": "{\"name\": \"cd4cc0367c15430db42d\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 190, \"z\": 5000, \"width\": 480, \"height\": 260}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Date.Date\", \"active\": true}], \"Y\": [{\"queryRef\": \"FCT_DAILY_KPIS.MRR (daily)\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Date\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"FCT_DAILY_KPIS\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Date\"}, \"Name\": \"Date.Date\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"MRR (daily)\"}, \"Name\": \"FCT_DAILY_KPIS.MRR (daily)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'MRR trend'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 510,
+          "y": 190,
+          "z": 6000,
+          "width": 475,
+          "height": 260,
+          "config": "{\"name\": \"b60c6393ed104148a02f\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 510, \"y\": 190, \"z\": 6000, \"width\": 475, \"height\": 260}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"FCT_MONTHLY_CHURN.MONTH_START\", \"active\": true}], \"Y\": [{\"queryRef\": \"FCT_MONTHLY_CHURN.Churn Rate (avg monthly)\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"FCT_MONTHLY_CHURN\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"MONTH_START\"}, \"Name\": \"FCT_MONTHLY_CHURN.MONTH_START\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Churn Rate (avg monthly)\"}, \"Name\": \"FCT_MONTHLY_CHURN.Churn Rate (avg monthly)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Churn rate by month'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 460,
+          "z": 7000,
+          "width": 480,
+          "height": 250,
+          "config": "{\"name\": \"d81d75b7f6cd413da7b0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 460, \"z\": 7000, \"width\": 480, \"height\": 250}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"DIM_USERS.CURRENT_PLAN\", \"active\": true}], \"Y\": [{\"queryRef\": \"DIM_USERS.Paying Users\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"DIM_USERS\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"CURRENT_PLAN\"}, \"Name\": \"DIM_USERS.CURRENT_PLAN\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Paying Users\"}, \"Name\": \"DIM_USERS.Paying Users\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Paying users by plan'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 510,
+          "y": 460,
+          "z": 8000,
+          "width": 475,
+          "height": 250,
+          "config": "{\"name\": \"e3856a58cadb4130a34f\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 510, \"y\": 460, \"z\": 8000, \"width\": 475, \"height\": 250}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"DIM_USERS.COUNTRY_CODE\", \"active\": true}], \"Y\": [{\"queryRef\": \"DIM_USERS.Paying Users\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"DIM_USERS\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"COUNTRY_CODE\"}, \"Name\": \"DIM_USERS.COUNTRY_CODE\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Paying Users\"}, \"Name\": \"DIM_USERS.Paying Users\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Paying users by country'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1000,
+          "y": 10,
+          "z": 9000,
+          "width": 270,
+          "height": 70,
+          "config": "{\"name\": \"86947dac76bd42d7a54c\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1000, \"y\": 10, \"z\": 9000, \"width\": 270, \"height\": 70}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"Date.Date\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Date\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Date\"}, \"Name\": \"Date.Date\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Between'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Date range'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1000,
+          "y": 90,
+          "z": 10000,
+          "width": 270,
+          "height": 60,
+          "config": "{\"name\": \"e15ecf89a51b4fd090b7\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1000, \"y\": 90, \"z\": 10000, \"width\": 270, \"height\": 60}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"DIM_USERS.COUNTRY_CODE\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"DIM_USERS\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"COUNTRY_CODE\"}, \"Name\": \"DIM_USERS.COUNTRY_CODE\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Country'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1000,
+          "y": 160,
+          "z": 11000,
+          "width": 270,
+          "height": 60,
+          "config": "{\"name\": \"ed338a13988743759983\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1000, \"y\": 160, \"z\": 11000, \"width\": 270, \"height\": 60}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"DIM_USERS.CURRENT_PLAN\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"DIM_USERS\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"CURRENT_PLAN\"}, \"Name\": \"DIM_USERS.CURRENT_PLAN\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Plan'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "ReportSection4",
+      "displayName": "Quality of experience",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "ordinal": 4,
+      "filters": "[]",
+      "config": "{}",
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 10,
+          "z": 0,
+          "width": 700,
+          "height": 50,
+          "config": "{\"name\": \"ca0f993a78c1487fa0a9\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 10, \"z\": 0, \"width\": 700, \"height\": 50}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Quality of experience\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"20pt\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 70,
+          "z": 1000,
+          "width": 310,
+          "height": 100,
+          "config": "{\"name\": \"eaf54510484b4c23884a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 70, \"z\": 1000, \"width\": 310, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"FCT_WATCH_SESSIONS.Rebuffering Rate\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"FCT_WATCH_SESSIONS\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Rebuffering Rate\"}, \"Name\": \"FCT_WATCH_SESSIONS.Rebuffering Rate\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 340,
+          "y": 70,
+          "z": 2000,
+          "width": 310,
+          "height": 100,
+          "config": "{\"name\": \"b59d2966cd1748c6a305\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 340, \"y\": 70, \"z\": 2000, \"width\": 310, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"FCT_WATCH_SESSIONS.Avg Buffering Sec\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"FCT_WATCH_SESSIONS\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Avg Buffering Sec\"}, \"Name\": \"FCT_WATCH_SESSIONS.Avg Buffering Sec\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 660,
+          "y": 70,
+          "z": 3000,
+          "width": 325,
+          "height": 100,
+          "config": "{\"name\": \"55759dba16984dc5ba69\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 660, \"y\": 70, \"z\": 3000, \"width\": 325, \"height\": 100}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"FCT_WATCH_SESSIONS.Avg Bitrate (kbps)\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"FCT_WATCH_SESSIONS\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Avg Bitrate (kbps)\"}, \"Name\": \"FCT_WATCH_SESSIONS.Avg Bitrate (kbps)\"}]}, \"drillFilterOtherVisuals\": true}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 190,
+          "z": 4000,
+          "width": 480,
+          "height": 520,
+          "config": "{\"name\": \"a44bcc1fd9074338933c\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 190, \"z\": 4000, \"width\": 480, \"height\": 520}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"FCT_WATCH_SESSIONS.DEVICE\", \"active\": true}], \"Y\": [{\"queryRef\": \"FCT_WATCH_SESSIONS.Avg Bitrate (kbps)\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"FCT_WATCH_SESSIONS\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"DEVICE\"}, \"Name\": \"FCT_WATCH_SESSIONS.DEVICE\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Avg Bitrate (kbps)\"}, \"Name\": \"FCT_WATCH_SESSIONS.Avg Bitrate (kbps)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Average bitrate by device'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 510,
+          "y": 190,
+          "z": 5000,
+          "width": 475,
+          "height": 520,
+          "config": "{\"name\": \"dd43a68d14d3417db180\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 510, \"y\": 190, \"z\": 5000, \"width\": 475, \"height\": 520}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"FCT_WATCH_SESSIONS.DEVICE\", \"active\": true}], \"Y\": [{\"queryRef\": \"FCT_WATCH_SESSIONS.Rebuffering Rate\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"FCT_WATCH_SESSIONS\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"DEVICE\"}, \"Name\": \"FCT_WATCH_SESSIONS.DEVICE\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Rebuffering Rate\"}, \"Name\": \"FCT_WATCH_SESSIONS.Rebuffering Rate\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Rebuffering rate by device'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1000,
+          "y": 10,
+          "z": 6000,
+          "width": 270,
+          "height": 70,
+          "config": "{\"name\": \"3b8f32b0bedf45bc9d74\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1000, \"y\": 10, \"z\": 6000, \"width\": 270, \"height\": 70}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"Date.Date\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Date\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Date\"}, \"Name\": \"Date.Date\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Between'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Date range'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1000,
+          "y": 90,
+          "z": 7000,
+          "width": 270,
+          "height": 60,
+          "config": "{\"name\": \"7bf0595dc04b49e3938b\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1000, \"y\": 90, \"z\": 7000, \"width\": 270, \"height\": 60}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"DIM_USERS.COUNTRY_CODE\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"DIM_USERS\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"COUNTRY_CODE\"}, \"Name\": \"DIM_USERS.COUNTRY_CODE\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Country'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1000,
+          "y": 160,
+          "z": 8000,
+          "width": 270,
+          "height": 60,
+          "config": "{\"name\": \"a2a86785123f4044ac03\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1000, \"y\": 160, \"z\": 8000, \"width\": 270, \"height\": 60}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"FCT_WATCH_SESSIONS.DEVICE\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"FCT_WATCH_SESSIONS\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"DEVICE\"}, \"Name\": \"FCT_WATCH_SESSIONS.DEVICE\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Device'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1000,
+          "y": 230,
+          "z": 9000,
+          "width": 270,
+          "height": 60,
+          "config": "{\"name\": \"caa0b29463d14fff9dc8\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1000, \"y\": 230, \"z\": 9000, \"width\": 270, \"height\": 60}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"DIM_USERS.CURRENT_PLAN\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"DIM_USERS\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"CURRENT_PLAN\"}, \"Name\": \"DIM_USERS.CURRENT_PLAN\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Plan'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    }
+  ],
+  "config": "{\"version\": \"5.68\", \"themeCollection\": {\"baseTheme\": {\"name\": \"CY25SU11\", \"version\": {\"visual\": \"2.4.0\", \"report\": \"3.0.0\", \"page\": \"2.3.0\"}, \"type\": 2}}, \"activeSectionIndex\": 0, \"defaultDrillFilterOtherVisuals\": true, \"settings\": {\"useNewFilterPaneExperience\": true, \"allowChangeFilterTypes\": true, \"useStylableVisualContainerHeader\": true, \"useDefaultAggregateDisplayName\": true}}",
+  "layoutOptimization": 0
+}
